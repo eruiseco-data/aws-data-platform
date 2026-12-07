@@ -94,4 +94,14 @@
 - **order_items:** precio 0 es válido; precio nulo o negativo va a cuarentena.
 - **payments:** plazos < 1 y monto ≤ 0 van a cuarentena (1 plazo = de contado).
 - **order_reviews:** una respuesta anterior a la creación de la reseña es inválida.
-- **products:** los 13 productos sin traducción se quedan en Silver (no se inventan datos). En Gold se usa LEFT JOIN y `COALESCE(inglés, portugués, 'sin_categoria')`.
+- **products:** los 13 productos sin traducción se quedan en Silver (no se inventan datos). En Gold se usa LEFT JOIN y `COALESCE(inglés, portugués, 'UNKNOWN')`.
+
+## Modelo Gold
+- Se construye siguiendo la metodología de Kimball.
+- **fact_order_detail:** Grano de la tabla: `order_id`, `order_item_id` | Contiene las siguientes llaves a sus respectivas dimensiones: `seller_key`, `product_id`, `customer_id`, `date_key`
+- **fact_order_payments:** Grano de la tabla: `order_id`, `payment_sequential` | Contiene la siguiente llave a sus respectiva dimension: `customer_id`
+- **fact_order_reviews:** Grano de la tabla: `order_id`, `review_id`| Contiene la siguiente llave a su respectiva dimension: `customer_id`
+- **dim_customer:** Grano de la tabla: `customer_id`
+- **dim_date:** Grano de la tabla: `date_key`
+- **dim_product:** Grano de la tabla: `product_id`
+- **dim_seller:** Grano de la tabla: `seller_id`
