@@ -98,10 +98,10 @@
 
 ## Modelo Gold
 - Se construye siguiendo la metodología de Kimball.
-- **fact_order_detail:** Grano de la tabla: `order_id`, `order_item_id` | Contiene las siguientes llaves a sus respectivas dimensiones: `seller_key`, `product_id`, `customer_id`, `date_key`
-- **fact_order_payments:** Grano de la tabla: `order_id`, `payment_sequential` | Contiene la siguiente llave a sus respectiva dimension: `customer_id`
-- **fact_order_reviews:** Grano de la tabla: `order_id`, `review_id`| Contiene la siguiente llave a su respectiva dimension: `customer_id`
-- **dim_customer:** Grano de la tabla: `customer_id`
+- **fact_order_detail:** Grano de la tabla: `order_id`, `order_item_id` | Contiene las siguientes llaves a sus respectivas dimensiones: `seller_key`, `product_key`, `customer_key`, `order_purchase_date_key`
+- **fact_order_payments:** Grano de la tabla: `order_id`, `payment_sequential` | Contiene las siguientes llaves a sus respectivas dimensiones: `customer_key`, `order_purchase_date_key`
+- **fact_order_reviews:** Grano de la tabla: `order_id`, `review_id`| Contiene las siguientes llaves a sus respectivas dimensiones: `customer_key`, `order_purchase_date_key`
+- **dim_customer:** Grano de la tabla: `customer_id` | Esta dimension representa un cliente diferente por pedido, manteniendo el identificador unico de cada cliente como atributo en lugar de llave.
 - **dim_date:** Grano de la tabla: `date_key`
 - **dim_product:** Grano de la tabla: `product_id`
 - **dim_seller:** Grano de la tabla: `seller_id`
